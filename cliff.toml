@@ -43,6 +43,10 @@ conventional_commits = true
 filter_unconventional = false
 split_commits = false
 commit_parsers = [
+    # The merge queues land every pull request as a merge commit titled
+    # "Merge pull request #<n> from metio/<branch>". The pull request's own
+    # commits carry the change, so the merge commit adds nothing to the notes.
+    { message = "^Merge pull request #[0-9]+ from ", skip = true },
     { message = "^feat", group = "Added" },
     { message = "^fix", group = "Fixed" },
     { message = "^doc", group = "Documentation" },
